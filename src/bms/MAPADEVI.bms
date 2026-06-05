@@ -1,0 +1,104 @@
+*---------------------------------------------------------------------
+* MAPSET : MAPADEVI                                                    
+* MAPA   : MAPADEVI - PANTALLA COMPRA DE VUELOS (CANJE DE PUNTOS)      
+* TRANS  : TRDV                                                        
+* PROG   : PGMDEVIN                                                    
+*---------------------------------------------------------------------
+MAPADEVI DFHMSD TYPE=&SYSPARM,                                         X
+               LANG=COBOL,                                             X
+               MODE=INOUT,                                             X
+               CTRL=(FREEKB,FRSET),                                    X
+               STORAGE=AUTO,                                           X
+               TIOAPFX=YES
+*
+MAPADEVI DFHMDI SIZE=(24,80),                                          X
+               LINE=1,                                                 X
+               COLUMN=1
+*
+* FILA 1 : TRANSACCION / TITULO / FECHA Y HORARIO
+TRDV     DFHMDF POS=(1,2),                                             X
+               LENGTH=4,                                               X
+               ATTRB=(ASKIP,BRT),                                      X
+               INITIAL='TRDV'
+*
+TITULO   DFHMDF POS=(1,32),                                            X
+               LENGTH=16,                                              X
+               ATTRB=(ASKIP,BRT),                                      X
+               INITIAL='COMPRA DE VUELOS'
+*
+DFECHA   DFHMDF POS=(1,60),                                            X
+               LENGTH=10,                                              X
+               ATTRB=(ASKIP,NORM)
+*
+DHORA    DFHMDF POS=(1,71),                                            X
+               LENGTH=8,                                               X
+               ATTRB=(ASKIP,NORM)
+*
+* FILA 2 : USUARIO CONECTADO (USER)
+         DFHMDF POS=(2,2),                                             X
+               LENGTH=5,                                               X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='USER:'
+*
+DUSER    DFHMDF POS=(2,8),                                             X
+               LENGTH=10,                                              X
+               ATTRB=(ASKIP,NORM)
+*
+* FILA 5-8 : CAMPOS DE ENTRADA
+         DFHMDF POS=(5,2),                                             X
+               LENGTH=16,                                              X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='COD-TRANSACCION:'
+CODTRA   DFHMDF POS=(5,20),                                            X
+               LENGTH=16,                                              X
+               ATTRB=(UNPROT,IC)
+         DFHMDF POS=(5,37),                                            X
+               LENGTH=1,                                               X
+               ATTRB=(ASKIP,NORM)
+*
+         DFHMDF POS=(6,2),                                             X
+               LENGTH=16,                                              X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='USUARIO:'
+USUAR    DFHMDF POS=(6,20),                                            X
+               LENGTH=10,                                              X
+               ATTRB=(UNPROT)
+         DFHMDF POS=(6,31),                                            X
+               LENGTH=1,                                               X
+               ATTRB=(ASKIP,NORM)
+*
+         DFHMDF POS=(7,2),                                             X
+               LENGTH=16,                                              X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='VUELO:'
+DVUELO   DFHMDF POS=(7,20),                                            X
+               LENGTH=5,                                               X
+               ATTRB=(UNPROT)
+         DFHMDF POS=(7,26),                                            X
+               LENGTH=1,                                               X
+               ATTRB=(ASKIP,NORM)
+*
+         DFHMDF POS=(8,2),                                             X
+               LENGTH=16,                                              X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='PUNTOS:'
+DPUNTO   DFHMDF POS=(8,20),                                            X
+               LENGTH=9,                                               X
+               ATTRB=(UNPROT,NUM)
+         DFHMDF POS=(8,30),                                            X
+               LENGTH=1,                                               X
+               ATTRB=(ASKIP,NORM)
+*
+* FILA 20 : MENSAJE AL USUARIO
+MSGERR   DFHMDF POS=(20,2),                                            X
+               LENGTH=60,                                              X
+               ATTRB=(ASKIP,BRT)
+*
+* FILA 24 : TECLAS DE FUNCION
+         DFHMDF POS=(24,2),                                            X
+               LENGTH=40,                                              X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='PF12=SALIR  PF3=ATRAS  ENTER=PROCESA'
+*
+         DFHMSD TYPE=FINAL
+         END
